@@ -13,7 +13,7 @@
         </source>
         <expression>
             <script>
-                <code>(givenName == null ? '' : givenName) + ' ' + (familyName == null ? '' : familyName)</code>
+                <code>stringify(givenName) + ' ' + stringify(familyName)</code>
             </script>
         </expression>
         <target>
