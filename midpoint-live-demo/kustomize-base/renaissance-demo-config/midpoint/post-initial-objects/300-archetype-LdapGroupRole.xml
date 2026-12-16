@@ -1,0 +1,56 @@
+<archetype xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+           xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+           xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+           xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+           xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+           xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+           xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           oid="f3cdf16c-130a-408f-85c1-20bfb8ce959b">
+    <name>LDAP Group inducing roles</name>
+    <description>Archetype for roles that provision groups to LDAP</description>
+    <assignment>
+        <identifier>holderType</identifier>
+        <activation/>
+        <assignmentRelation>
+            <holderType>RoleType</holderType>
+        </assignmentRelation>
+    </assignment>
+    <assignment>
+        <targetRef oid="1f4e0258-a5c1-4c91-aeed-bf16516910aa" relation="org:default" type="c:PolicyType">
+        </targetRef>
+        <activation>
+            <effectiveStatus>enabled</effectiveStatus>
+        </activation>
+    </assignment>
+    <activation/>
+    <archetypePolicy>
+        <display>
+            <label>
+                <t:orig>LDAP Group inducing Role</t:orig>
+                <t:norm>ldap group inducing role</t:norm>
+                <t:translation>
+                    <t:key>LDAPGroupRole.label</t:key>
+                </t:translation>
+            </label>
+            <pluralLabel>
+                <t:orig>LDAP Group inducing Roles</t:orig>
+                <t:norm>ldap group inducing roles</t:norm>
+                <t:translation>
+                    <t:key>LDAPGroupRoles.pluralLabel</t:key>
+                </t:translation>
+            </pluralLabel>
+            <tooltip>
+                <t:orig>LDAP Group inducing Role</t:orig>
+                <t:norm>ldap group inducing role</t:norm>
+                <t:translation>
+                    <t:key>LDAPGroupRoles.archetype.tooltip</t:key>
+                </t:translation>
+            </tooltip>
+            <icon>
+                <cssClass>fe fe-role</cssClass>
+                <color>black</color>
+            </icon>
+        </display>
+    </archetypePolicy>
+</archetype>

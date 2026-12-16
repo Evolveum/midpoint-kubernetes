@@ -1,4 +1,4 @@
-<resource 
+<resource
   xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" 
   xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" 
   xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" 
@@ -34,8 +34,19 @@
             <cfg:vlvSortOrderingRule>2.5.13.3</cfg:vlvSortOrderingRule>
             <cfg:operationalAttributes>memberOf</cfg:operationalAttributes>
             <cfg:operationalAttributes>createTimestamp</cfg:operationalAttributes>
+
+            <!-- native assoc ri:group attr definition -->
+            <cfg:managedAssociationPairs>"inetOrgPerson"+memberOf -# "groupOfNames"+member</cfg:managedAssociationPairs>
+            <!-- Bez tohohle se mi nevytváří grupy nebo useři nebo něco, pokud v nich nic není...like that fucking makes sense -->
+            <cfg:placeholderMember>cn=dummy,o=whatever</cfg:placeholderMember>
+            <!-- Bez tohohle se nevytvářely orgy. Nějaký shit s tím, že už tam jsou...whatever the fuck that means -->
+            <cfg:usePermissiveModify>always</cfg:usePermissiveModify>
+            
         </icfc:configurationProperties>
     </connectorConfiguration>
+
+    <!--<lifecycleState>suspended</lifecycleState>-->
+
    <schema>
         <generationConstraints>
             <generateObjectClass>ri:inetOrgPerson</generateObjectClass>
@@ -356,10 +367,20 @@
         </objectType>
         <objectType>
             <kind>generic</kind>
-            <intent>ou</intent>
-            <displayName>Organizational Unit</displayName>
+            <intent>ldapOrg</intent>
+            <displayName>LDAP Orgs ou</displayName>
             <delineation>
                 <objectClass>ri:organizationalUnit</objectClass>
+                <baseContext>
+                    <objectClass>ri:organizationalUnit</objectClass>
+                    <filter>
+                        <q:text>attributes/dn = "ou=Orgs,dc=example,dc=com"</q:text>
+                    </filter>
+                </baseContext>
+                <searchHierarchyScope>sub</searchHierarchyScope>
+                <filter>
+                    <q:text>attributes/dn = "ou=Orgs,dc=example,dc=com"</q:text>
+                </filter>
             </delineation>
             <focus>
                 <type>OrgType</type>
@@ -426,19 +447,167 @@
         </objectType>
         <objectType>
             <kind>entitlement</kind>
-            <intent>group</intent>
-            <displayName>Group</displayName>
+            <intent>ldapGroup</intent>
+            <displayName>LDAP Groups ou</displayName>
             <default>true</default>
             <delineation>
                 <objectClass>ri:groupOfNames</objectClass>
+                <baseContext>
+                    <objectClass>ri:organizationalUnit</objectClass>
+                    <filter>
+                        <q:text>attributes/dn = "ou=groups,dc=example,dc=com"</q:text>
+                    </filter>
+                </baseContext>
+                <searchHierarchyScope>sub</searchHierarchyScope>
             </delineation>
+            <focus>
+                <type>RoleType</type>
+            </focus>
+            <attribute id="97">
+                <ref>ri:cn</ref>
+                <outbound>
+                    <name>OUT_name_2_cn</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>name</path>
+                    </source>
+                    <target>
+                        <set>
+                            <predefined>all</predefined>
+                        </set>
+                    </target>
+                </outbound>
+                <inbound id="98">
+                    <name>CORR_cn_2_name</name>
+                    <strength>strong</strength>
+                    <target>
+                        <path>name</path>
+                        <set>
+                            <predefined>all</predefined>
+                        </set>
+                    </target>
+                    <use>correlation</use>
+                </inbound>
+            </attribute>
+            <attribute id="101">
+                <ref>ri:description</ref>
+                <outbound>
+                    <name>OUT_description</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>description</path>
+                    </source>
+                    <target>
+                        <set>
+                            <predefined>all</predefined>
+                        </set>
+                    </target>
+                </outbound>
+            </attribute>
+            <attribute id="102">
+                <ref>ri:dn</ref>
+                <outbound>
+                    <name>OUT_name_2_dn</name>
+                    <strength>strong</strength>
+                    <source>
+                        <path>name</path>
+                    </source>
+                    <expression>
+                        <script>
+                            <language>mel</language>
+                            <code>ldap.composeDnWithSuffix([
+                                'cn',
+                                str(name),
+                                'ou=groups,dc=example,dc=com'
+                                ])</code>
+                        </script>
+                    </expression>
+                    <target>
+                        <set>
+                            <predefined>all</predefined>
+                        </set>
+                    </target>
+                </outbound>
+            </attribute>
+            <correlation>
+                <correlators>
+                    <items id="99">
+                        <name>Unique ID correlator</name>
+                        <description>Exact match on name property</description>
+                        <enabled>true</enabled>
+                        <item id="100">
+                            <name>CORR_cn_2_name</name>
+                            <ref>name</ref>
+                        </item>
+                    </items>
+                </correlators>
+            </correlation>
+            <synchronization>
+                <reaction id="87">
+                    <name>Unmatched - Delete-resource-object</name>
+                    <situation>unmatched</situation>
+                    <actions>
+                        <deleteResourceObject id="88">
+                            <name>Delete-resource-object</name>
+                            <order>1</order>
+                        </deleteResourceObject>
+                    </actions>
+                </reaction>
+                <reaction id="89">
+                    <name>Deleted - Synchronize</name>
+                    <situation>deleted</situation>
+                    <actions>
+                        <synchronize id="90">
+                            <name>Synchronize</name>
+                            <order>1</order>
+                        </synchronize>
+                    </actions>
+                </reaction>
+                <reaction id="91">
+                    <name>Disputed - Create-correlation-case</name>
+                    <situation>disputed</situation>
+                    <actions>
+                        <createCorrelationCase id="92">
+                            <name>Create-correlation-case</name>
+                            <order>1</order>
+                        </createCorrelationCase>
+                    </actions>
+                </reaction>
+                <reaction id="93">
+                    <name>Unlinked - Link</name>
+                    <situation>unlinked</situation>
+                    <actions>
+                        <link id="94">
+                            <name>Link</name>
+                            <order>1</order>
+                        </link>
+                    </actions>
+                </reaction>
+                <reaction id="95">
+                    <name>Linked - Synchronize</name>
+                    <situation>linked</situation>
+                    <actions>
+                        <synchronize id="96">
+                            <name>Synchronize</name>
+                            <order>1</order>
+                        </synchronize>
+                    </actions>
+                </reaction>
+            </synchronization>
         </objectType>
         <objectType>
             <kind>entitlement</kind>
             <intent>ldapProject</intent>
-            <displayName>LDAP project groups</displayName>
+            <displayName>LDAP Projects ou</displayName>
             <delineation>
                 <objectClass>ri:groupOfNames</objectClass>
+                <baseContext>
+                    <objectClass>ri:organizationalUnit</objectClass>
+                    <filter>
+                        <q:text>attributes/dn = "ou=Projects,dc=example,dc=com"</q:text>
+                    </filter>
+                </baseContext>
+                <searchHierarchyScope>sub</searchHierarchyScope>
             </delineation>
             <focus>
                 <type>OrgType</type>
@@ -493,7 +662,7 @@
                                 ldap.composeDnWithSuffix([
                                     'cn',
                                     str(name),
-                                    'ou=Projects,dc=example,dc=com'
+                                        'ou=Projects,dc=example,dc=com'
                                 ])
                             ]]></code>
                         </script>
@@ -531,19 +700,21 @@
                     </source>
                 </outbound>
             </attribute>
-            <attribute>
+            <!--<attribute>
                 <ref>ri:member</ref>
-                <matchingRule xmlns:gen868="http://prism.evolveum.com/xml/ns/public/matching-rule-3">gen868:distinguishedName</matchingRule>
-                <outbound>
+                <matchingRule xmlns:gen868="http://prism.evolveum.com/xml/ns/public/matching-rule-3">gen868:distinguishedName</matchingRule>-->
+                <!-- TODO Kamil říkal, že tenhle outbound tu nemá být -->
+                <!--<outbound>
                     <name>member</name>
                     <strength>weak</strength>
                     <expression>
                         <value>uid=nobody,dc=nothing</value>
                     </expression>
                 </outbound>
-            </attribute>
+            </attribute>-->
         </objectType>
-        <associationType>
+
+        <!--<associationType>
             <name>groupMembership</name>
             <displayName>LDAP Group Membership</displayName>
             <subject>
@@ -583,7 +754,49 @@
                     <intent>ldapProject</intent>
                 </objectType>
             </object>
+        </associationType>-->
+        <associationType>
+            <name>groupMembership</name>
+            <displayName>LDAP Group Membership</displayName>
+            <subject>
+                <objectType>
+                    <kind>account</kind>
+                    <intent>default</intent>
+                </objectType>
+                <association>
+                    <ref>ri:group</ref>
+                    <outbound>
+                        <name>Account-Outbound</name>
+                        <strength>strong</strength>
+                        <expression>
+                            <associationConstruction>
+                                <objectRef>
+                                    <ref>ri:group</ref>
+                                    <mapping>
+                                        <name>associationFromLink</name>
+                                        <strength>strong</strength>
+                                        <expression>
+                                            <associationFromLink/>
+                                        </expression>
+                                    </mapping>
+                                </objectRef>
+                            </associationConstruction>
+                        </expression>
+                    </outbound>
+                </association>
+            </subject>
+            <object>
+                <objectType>
+                    <kind>entitlement</kind>
+                    <intent>ldapGroup</intent>
+                </objectType>
+                <objectType>
+                    <kind>entitlement</kind>
+                    <intent>ldapProject</intent>
+                </objectType>
+            </object>
         </associationType>
+
     </schemaHandling>
     <capabilities>
         <native xmlns:cap="http://midpoint.evolveum.com/xml/ns/public/resource/capabilities-3">
@@ -612,7 +825,7 @@
             <cap:pagedSearch/>
             <cap:auxiliaryObjectClasses/>
         </native>
-        <configured xmlns:cap="http://midpoint.evolveum.com/xml/ns/public/resource/capabilities-3">
+        <!--<configured xmlns:cap="http://midpoint.evolveum.com/xml/ns/public/resource/capabilities-3">
             <cap:references>
                 <cap:enabled>true</cap:enabled>
                 <cap:type>
@@ -634,6 +847,6 @@
                     <cap:explicitReferentialIntegrity>false</cap:explicitReferentialIntegrity>
                 </cap:type>
             </cap:references>
-        </configured>
+        </configured>-->
     </capabilities>
 </resource>

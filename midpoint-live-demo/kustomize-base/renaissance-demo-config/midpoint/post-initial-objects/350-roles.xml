@@ -157,23 +157,23 @@
         </authorization>
     </role>
 
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" version="32">
+	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" version="32">
     <name>LDAP Projects MetaRole</name>
     <description>using to push new Projects to LDAP automatically</description>
     <inducement id="1">
         <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">
+            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
                 <!-- LDAP Server (OpenLDAP) -->
-            </resourceRef>
+            <!--</resourceRef>
             <kind>entitlement</kind>
             <intent>ldapProject</intent>
         </construction>
     </inducement>
     <inducement id="2">
         <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">
+            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
                 <!-- LDAP Server (OpenLDAP) -->
-            </resourceRef>
+            <!--</resourceRef>
             <kind>account</kind>
             <intent>default</intent>
         </construction>
@@ -181,7 +181,7 @@
         <order>2</order>
     </inducement>
     <requestable>false</requestable>
-</role>
+</role>-->
 
 	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="8d62985c-7797-11e2-94a6-001e8c717e5b" version="23">
     <name>contractor</name>
@@ -211,8 +211,27 @@
         </construction>
     </inducement>
 </role>
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          oid="796b256a-9453-4ddc-b582-695a3925f9c2">
+        <name>employees</name>
+        <description>LDAP Group employees</description>
+        <assignment>
+            <targetRef oid="f3cdf16c-130a-408f-85c1-20bfb8ce959b"
+                       relation="org:default"
+                       type="c:ArchetypeType"/>
+        </assignment>
+        <displayName>LDAP Group employees</displayName>
+    </role>
 
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="abf3884a-7778-11e2-abb7-001e8c717e5b" version="41">
+
+	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="abf3884a-7778-11e2-abb7-001e8c717e5b" version="41">
     <name>full time employee</name>
     <displayName>Full Time Employee</displayName>
     <identifier>FTE</identifier>
@@ -223,21 +242,22 @@
     <inducement>
         <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
     </inducement>
-    <inducement id="2">
+    <inducement>
         <description>End user role membership</description>
-        <targetRef oid="00000000-0000-0000-0000-000000000008" relation="org:default" type="c:RoleType">
+        <targetRef oid="00000000-0000-0000-0000-000000000008" relation="org:default" type="c:RoleType">-->
             <!-- End user -->
-        </targetRef>
+        <!--</targetRef>
     </inducement>
     <inducement id='3'>
 	<description>LDAP resource with implied group membership</description>
-    	<construction>
+    	<construction>-->
     	    <!-- The c: prefix in type must be there due to a JAXB bug -->
-    	    <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
+    	    <!--<resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
     	    <kind>account</kind>
 	    <intent>default</intent>
-	    <association>
-	        <ref>ri:ldapGroups</ref>
+	    <association>-->
+	        <!--<ref>ri:ldapGroups</ref>-->
+            <!--<ref>ri:group</ref>
 	        <outbound>
 	            <expression>
 					<associationTargetSearch>
@@ -271,7 +291,42 @@
         <description>Employees have non-disclosure clause in their contracts, therefore NDA clearance is assumed.</description>
         <targetRef oid="09360ff0-d506-4751-b13f-4e01422693ac" type="RoleType"/>
     </inducement>
-</role>
+</role>-->
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          oid="abf3884a-7778-11e2-abb7-001e8c717e5b">
+        <name>full time employee</name>
+        <description>Basic role for full-time employee. It contains basic access rights that every employee should get
+            automatically.
+        </description>
+        <assignment id="1">
+            <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
+            <activation/>
+        </assignment>
+        <activation/>
+        <displayName>Full Time Employee</displayName>
+        <identifier>FTE</identifier>
+        <inducement id="2">
+            <description>End user role membership</description>
+            <targetRef oid="00000000-0000-0000-0000-000000000008" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <inducement id="7">
+            <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <inducement id="11">
+            <description>Employees have non-disclosure clause in their contracts, therefore NDA clearance is assumed.
+            </description>
+            <targetRef oid="09360ff0-d506-4751-b13f-4e01422693ac" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <inducement id="14">
+            <targetRef oid="796b256a-9453-4ddc-b582-695a3925f9c2" relation="org:default" type="c:RoleType"/>
+        </inducement>
+    </role>
 
     <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="ad1dd621-2bcf-432b-8d16-e9b0af401c8b">
         <name>Retired</name>
@@ -295,19 +350,39 @@
         </inducement>
     </role>
 
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" version="26">
+	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" version="26">
     <name>LDAP Orgs MetaRole</name>
     <description>using to push new Orgs to LDAP automatically</description>
     <inducement id="1">
         <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">
+            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
                 <!-- LDAP Server (OpenLDAP) -->
-            </resourceRef>
+            <!--</resourceRef>
             <kind>generic</kind>
             <intent>ou</intent>
         </construction>
         <order>1</order>
     </inducement>
     <requestable>false</requestable>
-</role>
+</role>-->
+
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          oid="01eeb60f-b715-460a-a698-39934f552268" version="2">
+        <name>library</name>
+        <description>LDAP Group library</description>
+        <assignment>
+            <targetRef oid="f3cdf16c-130a-408f-85c1-20bfb8ce959b"
+                       relation="org:default"
+                       type="c:ArchetypeType"/>
+        </assignment>
+        <displayName>LDAP Group library</displayName>
+    </role>
+
 </objects>

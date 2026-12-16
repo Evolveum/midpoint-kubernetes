@@ -69,15 +69,12 @@ resources:
 configMapGenerator:
 - name: pio-map
   files:
-    - renaissance-demo-config/midpoint/post-initial-objects/015-security-policy.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/002-schema-extension.xml 
-    - renaissance-demo-config/midpoint/post-initial-objects/350-roles.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/350-Approver.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/350-Delegator.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/350-Enduser.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/350-Reviewer.xml
-    - renaissance-demo-config/midpoint/post-initial-objects/350-Superuser.xml
     - renaissance-demo-config/midpoint/post-initial-objects/001-system-configuration.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/002-schema-extension.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/015-security-policy.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/050-ldapGroupsPolicy.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/052-ldapProjectsPolicy.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/053-ldapOrgsPolicy.xml
     - renaissance-demo-config/midpoint/post-initial-objects/151-addressbook.xml
     - renaissance-demo-config/midpoint/post-initial-objects/152-openldap.xml
     - renaissance-demo-config/midpoint/post-initial-objects/153-hr.xml
@@ -89,6 +86,8 @@ configMapGenerator:
     - renaissance-demo-config/midpoint/post-initial-objects/300-archetype-business-role.xml
     - renaissance-demo-config/midpoint/post-initial-objects/300-archetype-classification.xml
     - renaissance-demo-config/midpoint/post-initial-objects/300-archetype-clearance.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/300-archetype-LdapGroupRole.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/300-archetype-person.xml
     - renaissance-demo-config/midpoint/post-initial-objects/300-object-template-application-role.xml
     - renaissance-demo-config/midpoint/post-initial-objects/300-object-template-application.xml
     - renaissance-demo-config/midpoint/post-initial-objects/300-object-template-business-role.xml
@@ -112,6 +111,12 @@ configMapGenerator:
     - renaissance-demo-config/midpoint/post-initial-objects/320-applicationRole-scienceHubpremium.xml
     - renaissance-demo-config/midpoint/post-initial-objects/330-businessRole-artists.xml
     - renaissance-demo-config/midpoint/post-initial-objects/330-businessRole-politician.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-roles.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-Approver.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-Delegator.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-Enduser.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-Reviewer.xml
+    - renaissance-demo-config/midpoint/post-initial-objects/350-Superuser.xml
     - renaissance-demo-config/midpoint/post-initial-objects/370-orgs-objectTemplate.xml
     - renaissance-demo-config/midpoint/post-initial-objects/371-DefaultUserTemplate.xml
     - renaissance-demo-config/midpoint/post-initial-objects/380-orgs.xml

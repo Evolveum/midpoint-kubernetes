@@ -2,7 +2,7 @@
 <objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
 	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
 	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
-	
+
 	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000000" version="42">
     <name>F0000</name>
     <description>Famous workshop of Leonardo da Vinci</description>
@@ -71,11 +71,11 @@
     <assignment>
         <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Orgs MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
             <!-- F0000 -->
@@ -98,11 +98,11 @@
     <assignment>
         <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Orgs MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
             <!-- F0100 -->
@@ -125,11 +125,11 @@
     <assignment>
         <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Orgs MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
             <!-- F0100 -->
@@ -150,11 +150,18 @@
     <assignment>
         <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">
+
+    <!--<assignment id="1">
+        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Orgs MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
+        <inducement id="9">
+            <targetRef oid="01eeb60f-b715-460a-a698-39934f552268" relation="org:default" type="c:RoleType">
+                <!-- library -->
+            </targetRef>
+        </inducement>
+
     <assignment id="2">
         <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
             <!-- F0000 -->
@@ -164,7 +171,8 @@
     <displayName>Department of Machines</displayName>
     <identifier>0200</identifier>
     <inducement>
-        <targetRef oid="a6b1ead5-0e17-489f-af2d-d3dfd0de9c1a" relation="org:default" type="c:RoleType"/>
+        <!-- TODO tady by asi mělo být s/RoleType/ServiceType, protože to OIDčko je service -->
+        <targetRef oid="a6b1ead5-0e17-489f-af2d-d3dfd0de9c1a" relation="org:default" type="c:ServiceType"/>
     </inducement>
     <requestable>false</requestable>
     <tenant>false</tenant>
@@ -179,11 +187,11 @@
     <assignment>
         <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Orgs MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="c74a7d86-7798-11e2-964e-100000000200" relation="org:default" type="c:OrgType">
             <!-- F0200 -->
@@ -225,11 +233,11 @@
     <assignment>
         <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Projects MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
             <!-- P0000 -->
@@ -249,11 +257,11 @@
     <assignment>
         <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
     </assignment>
-    <assignment id="1">
-        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">
+    <!--<assignment id="1">
+        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">-->
             <!-- LDAP Projects MetaRole -->
-        </targetRef>
-    </assignment>
+        <!--</targetRef>
+    </assignment>-->
     <assignment id="2">
         <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
             <!-- P0000 -->

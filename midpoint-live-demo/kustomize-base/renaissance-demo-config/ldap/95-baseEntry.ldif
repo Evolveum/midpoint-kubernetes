@@ -87,12 +87,6 @@ objectclass: groupOfNames
 objectclass: top
 member: uid=leonardo,ou=people,dc=example,dc=com
 
-dn: cn=painters,ou=groups,dc=example,dc=com
-cn: painters
-objectclass: groupOfNames
-objectclass: top
-member: uid=leonardo,ou=People,dc=example,dc=com
-
 dn: ou=Projects,dc=example,dc=com
 objectClass: organizationalUnit
 ou: Projects

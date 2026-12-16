@@ -7,7 +7,7 @@
                 oid="3ffe38cb-f43f-4ae6-98ed-2bc9aaf171ce"
                 version="3">
     <name>Default Project and Org Template</name>
-    <mapping>
+    <!--<mapping>
         <description>A hack to avoid feedback to HR feed - deleting accounts because they are not assigned</description>
         <strength>strong</strength>
         <expression>
@@ -31,8 +31,8 @@
                     </code>
             </script>
         </condition>
-    </mapping>
-    <mapping>
+    </mapping>-->
+    <!--<mapping>
         <description>A hack to avoid feedback to HR feed - deleting accounts because they are not assigned</description>
         <strength>strong</strength>
         <expression>
@@ -53,7 +53,7 @@
                 )</code>
             </script>
         </condition>
-    </mapping>
+    </mapping>-->
     <mapping>
         <expression>
             <script>
