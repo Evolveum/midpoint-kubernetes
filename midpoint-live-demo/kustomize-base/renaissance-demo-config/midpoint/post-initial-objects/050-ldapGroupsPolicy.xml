@@ -6,7 +6,7 @@
         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        oid="1f4e0258-a5c1-4c91-aeed-bf16516910aa" version="0" >
+        oid="1f4e0258-a5c1-4c91-aeed-bf16516910aa">
     <name>LDAP Groups Policy</name>
     <iteration>0</iteration>
     <iterationToken/>

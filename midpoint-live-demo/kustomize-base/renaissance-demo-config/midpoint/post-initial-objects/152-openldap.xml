@@ -1,28 +1,34 @@
 <resource
-  xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" 
-  xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" 
-  xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" 
-  xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" 
-  xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" 
-  xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" 
-  xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" 
-  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-  oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62">
+        xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+        xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+        xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+        xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+        xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+        xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+        xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62">
     <name>LDAP Server (OpenLDAP)</name>
     <description>LDAP resource using new LDAP Connector based on Apache Directory API. It contains configuration&amp;#13;
-        for connecting to an OpenLDAP instance running on the localhost.</description>
-	<connectorRef>
-		<filter>
-			<q:text>connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"</q:text>
-		</filter>
-	</connectorRef>
-	<!-- in case of error (bug #9537) replace with
-	<connectorRef oid="f2142752-c2a3-4e08-a872-604d38d3bbd0" relation="org:default" type="c:ConnectorType">
+        for connecting to an OpenLDAP instance running on the localhost.
+    </description>
+    <connectorRef>
+        <filter>
+            <q:text>connectorType = "com.evolveum.polygon.connector.ldap.LdapConnector"</q:text>
+        </filter>
+    </connectorRef>
+    <!-- in case of error (bug #9537) replace with
+    <connectorRef oid="f2142752-c2a3-4e08-a872-604d38d3bbd0" relation="org:default" type="c:ConnectorType">
     </connectorRef>
     -->
     <connectorConfiguration xmlns:icfc="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/connector-schema-3">
-        <icfc:configurationProperties xmlns:cfg="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-ldap/com.evolveum.polygon.connector.ldap.LdapConnector">
-            <cfg:host><expression><const>LDAPADDRESS</const></expression></cfg:host>
+        <icfc:configurationProperties
+                xmlns:cfg="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/bundle/com.evolveum.polygon.connector-ldap/com.evolveum.polygon.connector.ldap.LdapConnector">
+            <cfg:host>
+                <expression>
+                    <const>LDAPADDRESS</const>
+                </expression>
+            </cfg:host>
             <cfg:port>389</cfg:port>
             <cfg:bindDn>cn=admin,dc=example,dc=com</cfg:bindDn>
             <cfg:bindPassword>
@@ -41,13 +47,10 @@
             <cfg:placeholderMember>cn=dummy,o=whatever</cfg:placeholderMember>
             <!-- Bez tohohle se nevytvářely orgy. Nějaký shit s tím, že už tam jsou...whatever the fuck that means -->
             <cfg:usePermissiveModify>always</cfg:usePermissiveModify>
-            
+
         </icfc:configurationProperties>
     </connectorConfiguration>
-
-    <!--<lifecycleState>suspended</lifecycleState>-->
-
-   <schema>
+    <schema>
         <generationConstraints>
             <generateObjectClass>ri:inetOrgPerson</generateObjectClass>
             <generateObjectClass>ri:groupOfNames</generateObjectClass>
@@ -68,7 +71,7 @@
                 <archetypeRef oid="00000000-0000-0000-0000-000000000702" relation="org:default" type="c:ArchetypeType">
                 </archetypeRef>
             </focus>
-			            <correlation>
+            <correlation>
                 <correlators>
                     <items>
                         <name>Unique ID correlator</name>
@@ -240,7 +243,9 @@
                     <name>description</name>
                     <strength>weak</strength>
                     <expression>
-                        <description>Expression that assigns a fixed description value if there is no other description present.</description>
+                        <description>Expression that assigns a fixed description value if there is no other description
+                            present.
+                        </description>
                         <value>Managed by midPoint</value>
                     </expression>
                 </outbound>
@@ -463,7 +468,7 @@
             <focus>
                 <type>RoleType</type>
             </focus>
-            <attribute id="97">
+            <attribute>
                 <ref>ri:cn</ref>
                 <outbound>
                     <name>OUT_name_2_cn</name>
@@ -477,7 +482,7 @@
                         </set>
                     </target>
                 </outbound>
-                <inbound id="98">
+                <inbound>
                     <name>CORR_cn_2_name</name>
                     <strength>strong</strength>
                     <target>
@@ -489,7 +494,7 @@
                     <use>correlation</use>
                 </inbound>
             </attribute>
-            <attribute id="101">
+            <attribute>
                 <ref>ri:description</ref>
                 <outbound>
                     <name>OUT_description</name>
@@ -504,7 +509,7 @@
                     </target>
                 </outbound>
             </attribute>
-            <attribute id="102">
+            <attribute>
                 <ref>ri:dn</ref>
                 <outbound>
                     <name>OUT_name_2_dn</name>
@@ -519,7 +524,8 @@
                                 'cn',
                                 str(name),
                                 'ou=groups,dc=example,dc=com'
-                                ])</code>
+                                ])
+                            </code>
                         </script>
                     </expression>
                     <target>
@@ -531,11 +537,11 @@
             </attribute>
             <correlation>
                 <correlators>
-                    <items id="99">
+                    <items>
                         <name>Unique ID correlator</name>
                         <description>Exact match on name property</description>
                         <enabled>true</enabled>
-                        <item id="100">
+                        <item>
                             <name>CORR_cn_2_name</name>
                             <ref>name</ref>
                         </item>
@@ -543,51 +549,51 @@
                 </correlators>
             </correlation>
             <synchronization>
-                <reaction id="87">
+                <reaction>
                     <name>Unmatched - Delete-resource-object</name>
                     <situation>unmatched</situation>
                     <actions>
-                        <deleteResourceObject id="88">
+                        <deleteResourceObject>
                             <name>Delete-resource-object</name>
                             <order>1</order>
                         </deleteResourceObject>
                     </actions>
                 </reaction>
-                <reaction id="89">
+                <reaction>
                     <name>Deleted - Synchronize</name>
                     <situation>deleted</situation>
                     <actions>
-                        <synchronize id="90">
+                        <synchronize>
                             <name>Synchronize</name>
                             <order>1</order>
                         </synchronize>
                     </actions>
                 </reaction>
-                <reaction id="91">
+                <reaction>
                     <name>Disputed - Create-correlation-case</name>
                     <situation>disputed</situation>
                     <actions>
-                        <createCorrelationCase id="92">
+                        <createCorrelationCase>
                             <name>Create-correlation-case</name>
                             <order>1</order>
                         </createCorrelationCase>
                     </actions>
                 </reaction>
-                <reaction id="93">
+                <reaction>
                     <name>Unlinked - Link</name>
                     <situation>unlinked</situation>
                     <actions>
-                        <link id="94">
+                        <link>
                             <name>Link</name>
                             <order>1</order>
                         </link>
                     </actions>
                 </reaction>
-                <reaction id="95">
+                <reaction>
                     <name>Linked - Synchronize</name>
                     <situation>linked</situation>
                     <actions>
-                        <synchronize id="96">
+                        <synchronize>
                             <name>Synchronize</name>
                             <order>1</order>
                         </synchronize>
@@ -700,61 +706,7 @@
                     </source>
                 </outbound>
             </attribute>
-            <!--<attribute>
-                <ref>ri:member</ref>
-                <matchingRule xmlns:gen868="http://prism.evolveum.com/xml/ns/public/matching-rule-3">gen868:distinguishedName</matchingRule>-->
-                <!-- TODO Kamil říkal, že tenhle outbound tu nemá být -->
-                <!--<outbound>
-                    <name>member</name>
-                    <strength>weak</strength>
-                    <expression>
-                        <value>uid=nobody,dc=nothing</value>
-                    </expression>
-                </outbound>
-            </attribute>-->
         </objectType>
-
-        <!--<associationType>
-            <name>groupMembership</name>
-            <displayName>LDAP Group Membership</displayName>
-            <subject>
-                <objectType>
-                    <kind>account</kind>
-                    <intent>default</intent>
-                </objectType>
-                <association>
-                    <ref>ri:ldapGroups</ref>
-                    <sourceAttributeRef>ri:ldapGroups</sourceAttributeRef>
-					<outbound>
-                        <name>Account-Outbound</name>
-                        <expression>
-                            <associationConstruction xsi:type="c:AssociationConstructionExpressionEvaluatorType">
-                                <objectRef>
-                                    <ref>ri:ldapGroups</ref>
-                                    <mapping>
-                                        <name>associationFromLink</name>
-                                        <strength>strong</strength>
-                                        <expression>
-                                            <associationFromLink/>
-                                        </expression>
-                                    </mapping>
-                                </objectRef>
-                            </associationConstruction>
-                        </expression>
-                    </outbound>
-                </association>
-            </subject>
-            <object>
-                <objectType>
-                    <kind>entitlement</kind>
-                    <intent>group</intent>
-                </objectType>
-                <objectType>
-                    <kind>entitlement</kind>
-                    <intent>ldapProject</intent>
-                </objectType>
-            </object>
-        </associationType>-->
         <associationType>
             <name>groupMembership</name>
             <displayName>LDAP Group Membership</displayName>
@@ -796,7 +748,6 @@
                 </objectType>
             </object>
         </associationType>
-
     </schemaHandling>
     <capabilities>
         <native xmlns:cap="http://midpoint.evolveum.com/xml/ns/public/resource/capabilities-3">
@@ -825,28 +776,5 @@
             <cap:pagedSearch/>
             <cap:auxiliaryObjectClasses/>
         </native>
-        <!--<configured xmlns:cap="http://midpoint.evolveum.com/xml/ns/public/resource/capabilities-3">
-            <cap:references>
-                <cap:enabled>true</cap:enabled>
-                <cap:type>
-                    <cap:name>ri:groupMembership</cap:name>
-                    <cap:subject>
-                        <cap:delineation>
-                            <cap:objectClass>ri:inetOrgPerson</cap:objectClass>
-                        </cap:delineation>
-                        <cap:primaryBindingAttributeRef>ri:dn</cap:primaryBindingAttributeRef>
-                        <cap:localItemName>ri:ldapGroups</cap:localItemName>
-                    </cap:subject>
-                    <cap:object>
-                        <cap:delineation>
-                            <cap:objectClass>ri:groupOfNames</cap:objectClass>
-                        </cap:delineation>
-                        <cap:primaryBindingAttributeRef>ri:member</cap:primaryBindingAttributeRef>
-                    </cap:object>
-                    <cap:direction>objectToSubject</cap:direction>
-                    <cap:explicitReferentialIntegrity>false</cap:explicitReferentialIntegrity>
-                </cap:type>
-            </cap:references>
-        </configured>-->
     </capabilities>
 </resource>

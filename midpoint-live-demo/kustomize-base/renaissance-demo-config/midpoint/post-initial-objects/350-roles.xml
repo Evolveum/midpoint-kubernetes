@@ -1,125 +1,162 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
-	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
-	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
 
-<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="d222064f-b8f7-4cb2-8ba0-de4591de6fde" version="19">
-    <name>Metarole: Approval by Council of Patrons</name>
-    <description>Role assigned to this metarole will require approval by any member of Council of Patrons organization in order to be assigned to user.</description>
-    <inducement id="1">
-        <policyRule>
-            <name>Patrons approval</name>
-            <policyConstraints>
-                <assignment id="2">
-                    <operation>add</operation>
-                </assignment>
-            </policyConstraints>
-            <policyActions>
-                <approval id="3">
-                    <compositionStrategy>
-                        <order>20</order>
-                        <exclusive>true</exclusive>
-                    </compositionStrategy>
-                    <approvalSchema>
-                        <stage id="4">
-                            <name>Council of Patrons</name>
-                            <approverRef relation="org:default" type="c:OrgType">
-                                <filter xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" >
-                                    <q:text>name = "Council of Patrons"</q:text>
-                                </filter>
-                                <resolutionTime>run</resolutionTime>
-                            </approverRef>
-                            <evaluationStrategy>firstDecides</evaluationStrategy>
-                            <outcomeIfNoApprovers>reject</outcomeIfNoApprovers>
-                            <groupExpansion>onWorkItemCreation</groupExpansion>
-                        </stage>
-                    </approvalSchema>
-                </approval>
-            </policyActions>
-        </policyRule>
-    </inducement>
-    <requestable>false</requestable>
-</role>
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          oid="d222064f-b8f7-4cb2-8ba0-de4591de6fde">
+        <name>Metarole: Approval by Council of Patrons</name>
+        <description>Role assigned to this metarole will require approval by any member of Council of Patrons
+            organization in order to be assigned to user.
+        </description>
+        <inducement>
+            <policyRule>
+                <name>Patrons approval</name>
+                <policyConstraints>
+                    <assignment>
+                        <operation>add</operation>
+                    </assignment>
+                </policyConstraints>
+                <policyActions>
+                    <approval>
+                        <compositionStrategy>
+                            <order>20</order>
+                            <exclusive>true</exclusive>
+                        </compositionStrategy>
+                        <approvalSchema>
+                            <stage>
+                                <name>Council of Patrons</name>
+                                <approverRef relation="org:default" type="c:OrgType">
+                                    <filter xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3">
+                                        <q:text>name = "Council of Patrons"</q:text>
+                                    </filter>
+                                    <resolutionTime>run</resolutionTime>
+                                </approverRef>
+                                <evaluationStrategy>firstDecides</evaluationStrategy>
+                                <outcomeIfNoApprovers>reject</outcomeIfNoApprovers>
+                                <groupExpansion>onWorkItemCreation</groupExpansion>
+                            </stage>
+                        </approvalSchema>
+                    </approval>
+                </policyActions>
+            </policyRule>
+        </inducement>
+        <requestable>false</requestable>
+    </role>
 
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="d9600138-2d65-4509-be93-2c218a3514f3" version="23">
-    <name>Metarole: Approval by Manager</name>
-    <description>Role with this metarole assigned will require approval by user's manager (if any) in order to be assigned.</description>
-    <inducement id="1">
-        <policyRule>
-            <name>Manager approval</name>
-            <policyConstraints>
-                <assignment id="3">
-                    <operation>add</operation>
-                    <operation>delete</operation>
-                </assignment>
-            </policyConstraints>
-            <policyActions>
-                <approval id="4">
-                    <compositionStrategy>
-                        <order>10</order>
-                        <exclusive>true</exclusive>
-                    </compositionStrategy>
-                    <approvalSchema>
-                        <stage id="5">
-                            <name>Manager</name>
-                            <approverExpression>
-                                <script>
-                                    <language>mel</language>
-                                    <code>midpoint.getManagersOidsExceptUser(object)</code>
-                                </script>
-                            </approverExpression>
-                            <evaluationStrategy>firstDecides</evaluationStrategy>
-                            <outcomeIfNoApprovers>skip</outcomeIfNoApprovers>
-                        </stage>
-                    </approvalSchema>
-                </approval>
-            </policyActions>
-        </policyRule>
-    </inducement>
-    <inducement id="2">
-        <targetRef oid="00000000-0000-0000-0000-00000000000a" relation="org:default" type="c:RoleType">
-            <!-- Approver -->
-        </targetRef>
-    </inducement>
-    <requestable>false</requestable>
-</role>
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          oid="d9600138-2d65-4509-be93-2c218a3514f3">
+        <name>Metarole: Approval by Manager</name>
+        <description>Role with this metarole assigned will require approval by user's manager (if any) in order to be
+            assigned.
+        </description>
+        <inducement>
+            <policyRule>
+                <name>Manager approval</name>
+                <policyConstraints>
+                    <assignment>
+                        <operation>add</operation>
+                        <operation>delete</operation>
+                    </assignment>
+                </policyConstraints>
+                <policyActions>
+                    <approval>
+                        <compositionStrategy>
+                            <order>10</order>
+                            <exclusive>true</exclusive>
+                        </compositionStrategy>
+                        <approvalSchema>
+                            <stage>
+                                <name>Manager</name>
+                                <approverExpression>
+                                    <script>
+                                        <language>mel</language>
+                                        <code>midpoint.getManagersOidsExceptUser(object)</code>
+                                    </script>
+                                </approverExpression>
+                                <evaluationStrategy>firstDecides</evaluationStrategy>
+                                <outcomeIfNoApprovers>skip</outcomeIfNoApprovers>
+                            </stage>
+                        </approvalSchema>
+                    </approval>
+                </policyActions>
+            </policyRule>
+        </inducement>
+        <inducement>
+            <targetRef oid="00000000-0000-0000-0000-00000000000a" relation="org:default" type="c:RoleType">
+                <!-- Approver -->
+            </targetRef>
+        </inducement>
+        <requestable>false</requestable>
+    </role>
 
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="1ba23cd0-8fe4-11e2-86e1-3c970e467874" version="31">
-    <name>patron</name>
-    <displayName>Patron</displayName>
-        <jpegPhoto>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</jpegPhoto>
-    <description>A role for art patrons. Designed to be assigned manually and approved in the workflow.</description>
-    <assignment>
-        <targetRef oid="d9600138-2d65-4509-be93-2c218a3514f3" relation="org:default" type="c:RoleType">
-            <!-- Metarole: Approval by Manager -->
-        </targetRef>
-    </assignment>
-    <assignment>
-        <targetRef oid="d222064f-b8f7-4cb2-8ba0-de4591de6fde" relation="org:default" type="c:RoleType">
-            <!-- Metarole: Approval by Council of Patrons -->
-        </targetRef>
-    </assignment>
-    <assignment>
-        <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <iteration>0</iteration>
-    <iterationToken/>
-    <activation>
-        <effectiveStatus>enabled</effectiveStatus>
-        <enableTimestamp>2018-06-22T15:58:29.713+02:00</enableTimestamp>
-    </activation>
-    <inducement>
-        <targetRef oid="080154b3-98fc-470a-a665-7043cd24307d" relation="org:default" type="c:RoleType"/>
-    </inducement>
-    <inducement>
-        <targetRef oid="2fb53bef-04c5-4de1-9469-64ac629b08b0" relation="org:default" type="c:RoleType"/>
-    </inducement>
-    <requestable>true</requestable>
-</role>
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          oid="1ba23cd0-8fe4-11e2-86e1-3c970e467874">
+        <name>patron</name>
+        <displayName>Patron</displayName>
+        <jpegPhoto>
+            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
+        </jpegPhoto>
+        <description>A role for art patrons. Designed to be assigned manually and approved in the workflow.
+        </description>
+        <assignment>
+            <targetRef oid="d9600138-2d65-4509-be93-2c218a3514f3" relation="org:default" type="c:RoleType">
+                <!-- Metarole: Approval by Manager -->
+            </targetRef>
+        </assignment>
+        <assignment>
+            <targetRef oid="d222064f-b8f7-4cb2-8ba0-de4591de6fde" relation="org:default" type="c:RoleType">
+                <!-- Metarole: Approval by Council of Patrons -->
+            </targetRef>
+        </assignment>
+        <assignment>
+            <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <iteration>0</iteration>
+        <iterationToken/>
+        <activation>
+            <effectiveStatus>enabled</effectiveStatus>
+            <enableTimestamp>2018-06-22T15:58:29.713+02:00</enableTimestamp>
+        </activation>
+        <inducement>
+            <targetRef oid="080154b3-98fc-470a-a665-7043cd24307d" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <inducement>
+            <targetRef oid="2fb53bef-04c5-4de1-9469-64ac629b08b0" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <requestable>true</requestable>
+    </role>
 
-    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="aeb8f296-5371-45f3-9a86-2f0da5711155">
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          oid="aeb8f296-5371-45f3-9a86-2f0da5711155">
         <name>Philistine</name>
-        <description>A role for philistines (people who are hostile or indifferent to culture and the arts). A person can't be a philistine and patron at the same time.</description>
+        <description>A role for philistines (people who are hostile or indifferent to culture and the arts). A person
+            can't be a philistine and patron at the same time.
+        </description>
         <assignment>
             <policyRule>
                 <name>excluded-role</name>
@@ -141,76 +178,23 @@
         <authorization>
             <name>remove-self</name>
             <description>Allow user to remove himself from this role.
-                This is important for conflict solver in role request process when the user wants to request role which has a segregation of duties with this role.
+                This is important for conflict solver in role request process when the user wants to request role which
+                has a segregation of duties with this role.
             </description>
             <action>http://midpoint.evolveum.com/xml/ns/public/security/authorization-model-3#unassign</action>
-            <object id="22">
+            <object>
                 <special>self</special>
             </object>
-            <target id="23">
+            <target>
                 <type>RoleType</type>
-	            <filter>
-	                <q:text>name = "Philistine"</q:text>
-	            </filter>
+                <filter>
+                    <q:text>name = "Philistine"</q:text>
+                </filter>
             </target>
             <relation>org:default</relation>
         </authorization>
     </role>
 
-	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" version="32">
-    <name>LDAP Projects MetaRole</name>
-    <description>using to push new Projects to LDAP automatically</description>
-    <inducement id="1">
-        <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
-                <!-- LDAP Server (OpenLDAP) -->
-            <!--</resourceRef>
-            <kind>entitlement</kind>
-            <intent>ldapProject</intent>
-        </construction>
-    </inducement>
-    <inducement id="2">
-        <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
-                <!-- LDAP Server (OpenLDAP) -->
-            <!--</resourceRef>
-            <kind>account</kind>
-            <intent>default</intent>
-        </construction>
-        <focusType>UserType</focusType>
-        <order>2</order>
-    </inducement>
-    <requestable>false</requestable>
-</role>-->
-
-	<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="8d62985c-7797-11e2-94a6-001e8c717e5b" version="23">
-    <name>contractor</name>
-    <displayName>Contractor</displayName>
-    <identifier>CONTRACTOR</identifier>
-    <description>Role that gives contractors necessary access.</description>
-    <assignment>
-        <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <inducement>
-        <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
-    </inducement>
-    <inducement>
-        <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
-            <strength>weak</strength>
-            <kind>account</kind>
-            <attribute>
-                <ref>ri:employeeType</ref>
-                <outbound>
-                    <strength>strong</strength>
-                    <expression>
-                        <value>CONTRACTOR</value>
-                    </expression>
-                </outbound>
-            </attribute>
-        </construction>
-    </inducement>
-</role>
     <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
@@ -230,105 +214,86 @@
         <displayName>LDAP Group employees</displayName>
     </role>
 
-
-	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="abf3884a-7778-11e2-abb7-001e8c717e5b" version="41">
-    <name>full time employee</name>
-    <displayName>Full Time Employee</displayName>
-    <identifier>FTE</identifier>
-    <description>Basic role for full-time employee. It contains basic access rights that every employee should get automatically.</description>
-    <assignment>
-        <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <inducement>
-        <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
-    </inducement>
-    <inducement>
-        <description>End user role membership</description>
-        <targetRef oid="00000000-0000-0000-0000-000000000008" relation="org:default" type="c:RoleType">-->
-            <!-- End user -->
-        <!--</targetRef>
-    </inducement>
-    <inducement id='3'>
-	<description>LDAP resource with implied group membership</description>
-    	<construction>-->
-    	    <!-- The c: prefix in type must be there due to a JAXB bug -->
-    	    <!--<resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
-    	    <kind>account</kind>
-	    <intent>default</intent>
-	    <association>-->
-	        <!--<ref>ri:ldapGroups</ref>-->
-            <!--<ref>ri:group</ref>
-	        <outbound>
-	            <expression>
-					<associationTargetSearch>
-					    <filter>
-					        <q:text>attributes/ri:cn = "employees"</q:text>
-					    </filter>
-					    <searchStrategy>onResourceIfNeeded</searchStrategy>
-					</associationTargetSearch>
-	            </expression>
-	        </outbound>
-	    </association>
-    	</construction>
-    </inducement>
-    <inducement>
-        <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
-            <strength>weak</strength>
-            <kind>account</kind>
-            <attribute>
-                <ref>ri:employeeType</ref>
-                <outbound>
-                    <strength>strong</strength>
-                    <expression>
-                        <value>FTE</value>
-                    </expression>
-                </outbound>
-            </attribute>
-        </construction>
-    </inducement>
-    <inducement>
-        <description>Employees have non-disclosure clause in their contracts, therefore NDA clearance is assumed.</description>
-        <targetRef oid="09360ff0-d506-4751-b13f-4e01422693ac" type="RoleType"/>
-    </inducement>
-</role>-->
     <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
           xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
           xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
           xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
-          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          oid="8d62985c-7797-11e2-94a6-001e8c717e5b">
+        <name>contractor</name>
+        <displayName>Contractor</displayName>
+        <identifier>CONTRACTOR</identifier>
+        <description>Role that gives contractors necessary access.</description>
+        <assignment>
+            <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <inducement>
+            <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
+        </inducement>
+        <inducement>
+            <construction>
+                <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" type="c:ResourceType"/>
+                <strength>weak</strength>
+                <kind>account</kind>
+                <attribute>
+                    <ref>ri:employeeType</ref>
+                    <outbound>
+                        <strength>strong</strength>
+                        <expression>
+                            <value>CONTRACTOR</value>
+                        </expression>
+                    </outbound>
+                </attribute>
+            </construction>
+        </inducement>
+    </role>
+
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           oid="abf3884a-7778-11e2-abb7-001e8c717e5b">
         <name>full time employee</name>
         <description>Basic role for full-time employee. It contains basic access rights that every employee should get
             automatically.
         </description>
-        <assignment id="1">
+        <assignment>
             <targetRef oid="00000000-0000-0000-0000-000000000321" relation="org:default" type="c:ArchetypeType"/>
             <activation/>
         </assignment>
         <activation/>
         <displayName>Full Time Employee</displayName>
         <identifier>FTE</identifier>
-        <inducement id="2">
+        <inducement>
             <description>End user role membership</description>
             <targetRef oid="00000000-0000-0000-0000-000000000008" relation="org:default" type="c:RoleType"/>
         </inducement>
-        <inducement id="7">
+        <inducement>
             <targetRef oid="9ad4aff8-3e5a-4427-8a62-7e3f057682d5" relation="org:default" type="c:RoleType"/>
         </inducement>
-        <inducement id="11">
+        <inducement>
             <description>Employees have non-disclosure clause in their contracts, therefore NDA clearance is assumed.
             </description>
             <targetRef oid="09360ff0-d506-4751-b13f-4e01422693ac" relation="org:default" type="c:RoleType"/>
         </inducement>
-        <inducement id="14">
+        <inducement>
             <targetRef oid="796b256a-9453-4ddc-b582-695a3925f9c2" relation="org:default" type="c:RoleType"/>
         </inducement>
     </role>
 
-    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="ad1dd621-2bcf-432b-8d16-e9b0af401c8b">
+    <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+          xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+          xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+          xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+          xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+          xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="ad1dd621-2bcf-432b-8d16-e9b0af401c8b">
         <name>Retired</name>
         <identifier>RETIRED</identifier>
         <description>Basic role for retirees</description>
@@ -350,22 +315,6 @@
         </inducement>
     </role>
 
-	<!--<role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" version="26">
-    <name>LDAP Orgs MetaRole</name>
-    <description>using to push new Orgs to LDAP automatically</description>
-    <inducement id="1">
-        <construction>
-            <resourceRef oid="ebd0bf7b-7e80-4175-ba5e-4fd5de2ecd62" relation="org:default" type="c:ResourceType">-->
-                <!-- LDAP Server (OpenLDAP) -->
-            <!--</resourceRef>
-            <kind>generic</kind>
-            <intent>ou</intent>
-        </construction>
-        <order>1</order>
-    </inducement>
-    <requestable>false</requestable>
-</role>-->
-
     <role xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
           xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
@@ -374,7 +323,7 @@
           xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
           xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-          oid="01eeb60f-b715-460a-a698-39934f552268" version="2">
+          oid="01eeb60f-b715-460a-a698-39934f552268">
         <name>library</name>
         <description>LDAP Group library</description>
         <assignment>

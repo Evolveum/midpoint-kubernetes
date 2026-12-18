@@ -1,45 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
-	xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
-	xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3">
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000000" version="42">
-    <name>F0000</name>
-    <description>Famous workshop of Leonardo da Vinci</description>
-    <costCenter>CC000</costCenter>
-    <locality>Florence</locality>
-    <displayName>Leonardo's Workshop</displayName>
-    <identifier>0000</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-    <displayOrder>100</displayOrder>
-
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-
-    <inducement>
-        <targetRef oid="00000000-0000-0000-0000-00000000000a" relation="org:default" type="c:RoleType"/>
-        <focusType>UserType</focusType>
-        <orderConstraint>
-            <orderMin>1</orderMin>
-            <orderMax>unbounded</orderMax>
-        </orderConstraint>
-
-        <condition>
-            <expression>
-                <script>
-                    <language>mel</language>
-                    <code>
-                        focusAssignment.targetRelation() == 'manager'
-                    </code>
-                </script>
-            </expression>
-        </condition>
-    </inducement>
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-100000000000">
+        <name>F0000</name>
+        <description>Famous workshop of Leonardo da Vinci</description>
+        <costCenter>CC000</costCenter>
+        <locality>Florence</locality>
+        <displayName>Leonardo's Workshop</displayName>
+        <identifier>0000</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+        <displayOrder>100</displayOrder>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <inducement>
+            <targetRef oid="00000000-0000-0000-0000-00000000000a" relation="org:default" type="c:RoleType"/>
+            <focusType>UserType</focusType>
+            <orderConstraint>
+                <orderMin>1</orderMin>
+                <orderMax>unbounded</orderMax>
+            </orderConstraint>
+            <condition>
+                <expression>
+                    <script>
+                        <language>mel</language>
+                        <code>
+                            focusAssignment.targetRelation() == 'manager'
+                        </code>
+                    </script>
+                </expression>
+            </condition>
+        </inducement>
     </org>
 
-    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" oid="9a60cdc6-f2ad-4414-964b-5fd1dfaec157">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         oid="9a60cdc6-f2ad-4414-964b-5fd1dfaec157">
         <name>Council of Patrons</name>
         <description>Members of the Councils approve every new member of the Patron role</description>
         <assignment>
@@ -62,215 +73,231 @@
         </inducement>
     </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000100" version="55">
-    <name>F0100</name>
-    <description>Fine arts and stuff</description>
-    <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
-        <!-- F0000 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Orgs MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000100">
+        <name>F0100</name>
+        <description>Fine arts and stuff</description>
+        <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
             <!-- F0000 -->
-        </targetRef>
-    </assignment>
-    <costCenter>CC100</costCenter>
-    <locality>Florence</locality>
-    <displayName>Department of Arts</displayName>
-    <identifier>0100</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
+                <!-- F0000 -->
+            </targetRef>
+        </assignment>
+        <costCenter>CC100</costCenter>
+        <locality>Florence</locality>
+        <displayName>Department of Arts</displayName>
+        <identifier>0100</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000110" version="47">
-    <name>F0110</name>
-    <description>Painting, drawing, carving, scratching whatever</description>
-    <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
-        <!-- F0100 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Orgs MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-100000000110">
+        <name>F0110</name>
+        <description>Painting, drawing, carving, scratching whatever</description>
+        <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
             <!-- F0100 -->
-        </targetRef>
-    </assignment>
-    <iteration>0</iteration>
-    <iterationToken/>
-    <displayName>Painting Lounge</displayName>
-    <identifier>0110</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
+                <!-- F0100 -->
+            </targetRef>
+        </assignment>
+        <iteration>0</iteration>
+        <iterationToken/>
+        <displayName>Painting Lounge</displayName>
+        <identifier>0110</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000120" version="43">
-    <name>F0120</name>
-    <description>Bigger than life</description>
-    <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
-        <!-- F0100 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Orgs MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-100000000120">
+        <name>F0120</name>
+        <description>Bigger than life</description>
+        <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
             <!-- F0100 -->
-        </targetRef>
-    </assignment>
-    <displayName>Sculpting Corner</displayName>
-    <identifier>0120</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="c74a7d86-7798-11e2-964e-100000000100" relation="org:default" type="c:OrgType">
+                <!-- F0100 -->
+            </targetRef>
+        </assignment>
+        <displayName>Sculpting Corner</displayName>
+        <identifier>0120</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000200" version="47">
-    <name>F0200</name>
-    <description>Everything that moves or otherwise.</description>
-    <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
-        <!-- F0000 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-
-    <!--<assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Orgs MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-        <inducement id="9">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000200">
+        <name>F0200</name>
+        <description>Everything that moves or otherwise.</description>
+        <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
+            <!-- F0000 -->
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <inducement>
             <targetRef oid="01eeb60f-b715-460a-a698-39934f552268" relation="org:default" type="c:RoleType">
                 <!-- library -->
             </targetRef>
         </inducement>
+        <assignment>
+            <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
+                <!-- F0000 -->
+            </targetRef>
+        </assignment>
+        <costCenter>CC200</costCenter>
+        <displayName>Department of Machines</displayName>
+        <identifier>0200</identifier>
+        <inducement>
+            <targetRef oid="a6b1ead5-0e17-489f-af2d-d3dfd0de9c1a" relation="org:default" type="c:ServiceType"/>
+        </inducement>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-    <assignment id="2">
-        <targetRef oid="c74a7d86-7798-11e2-964e-100000000000" relation="org:default" type="c:OrgType">
-            <!-- F0000 -->
-        </targetRef>
-    </assignment>
-    <costCenter>CC200</costCenter>
-    <displayName>Department of Machines</displayName>
-    <identifier>0200</identifier>
-    <inducement>
-        <!-- TODO tady by asi mělo být s/RoleType/ServiceType, protože to OIDčko je service -->
-        <targetRef oid="a6b1ead5-0e17-489f-af2d-d3dfd0de9c1a" relation="org:default" type="c:ServiceType"/>
-    </inducement>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
-
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-100000000210" version="51">
-    <name>F0210</name>
-    <description>We can destroy it for you wholesale</description>
-    <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000200" relation="org:default" type="c:OrgType">
-        <!-- F0200 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="bcf00adb-67c6-43be-bf60-3e6e1a52db25" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Orgs MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="c74a7d86-7798-11e2-964e-100000000200" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-100000000210">
+        <name>F0210</name>
+        <description>We can destroy it for you wholesale</description>
+        <parentOrgRef oid="c74a7d86-7798-11e2-964e-100000000200" relation="org:default" type="c:OrgType">
             <!-- F0200 -->
-        </targetRef>
-    </assignment>
-    <displayName>War Machines Section</displayName>
-    <identifier>0210</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="6a12b965-a1c2-47c9-87bd-19e84c71d814" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="c74a7d86-7798-11e2-964e-100000000200" relation="org:default" type="c:OrgType">
+                <!-- F0200 -->
+            </targetRef>
+        </assignment>
+        <displayName>War Machines Section</displayName>
+        <identifier>0210</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="90cc2089-6f00-4fd9-9394-10debdd019eb" version="31">
-    <name>P0000</name>
-    <description>Root object of all projects.</description>
-    <documentation>(ISO27001/A.5.8,ISO27001/A.5.15,ISO27001/A.5.16)</documentation>
-    <displayName>Projects</displayName>
-    <indestructible>true</indestructible>
-    <displayOrder>150</displayOrder>
-    <assignment id="1">
-        <identifier>assignment-relation-projects</identifier>
-        <assignmentRelation id="2">
-            <description>We want projects here, nothing else.</description>
-            <holderType>OrgType</holderType>
-            <holderArchetypeRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab"/>
-            <relation>org:default</relation>
-        </assignmentRelation>
-    </assignment>
-    <assignment>
-        <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-</org>
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="90cc2089-6f00-4fd9-9394-10debdd019eb">
+        <name>P0000</name>
+        <description>Root object of all projects.</description>
+        <documentation>(ISO27001/A.5.8,ISO27001/A.5.15,ISO27001/A.5.16)</documentation>
+        <displayName>Projects</displayName>
+        <indestructible>true</indestructible>
+        <displayOrder>150</displayOrder>
+        <assignment>
+            <identifier>assignment-relation-projects</identifier>
+            <assignmentRelation>
+                <description>We want projects here, nothing else.</description>
+                <holderType>OrgType</holderType>
+                <holderArchetypeRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab"/>
+                <relation>org:default</relation>
+            </assignmentRelation>
+        </assignment>
+        <assignment>
+            <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-200000000001" version="62">
-    <name>P0001</name>
-    <description>Create the most appealing visual representation of a smile</description>
-    <parentOrgRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
-        <!-- P0000 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Projects MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-200000000001">
+        <name>P0001</name>
+        <description>Create the most appealing visual representation of a smile</description>
+        <parentOrgRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
             <!-- P0000 -->
-        </targetRef>
-    </assignment>
-    <displayName>Smile</displayName>
-    <identifier>0001</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
+                <!-- P0000 -->
+            </targetRef>
+        </assignment>
+        <displayName>Smile</displayName>
+        <identifier>0001</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
-	<org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3" xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3" xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3" xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3" xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3" xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3" oid="c74a7d86-7798-11e2-964e-200000000002" version="60">
-    <name>P0002</name>
-    <parentOrgRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
-        <!-- P0000 -->
-    </parentOrgRef>
-    <assignment>
-        <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
-    </assignment>
-    <!--<assignment id="1">
-        <targetRef oid="3154fafb-9f9f-4c3b-93ae-7fffd43796bf" relation="org:default" type="c:RoleType">-->
-            <!-- LDAP Projects MetaRole -->
-        <!--</targetRef>
-    </assignment>-->
-    <assignment id="2">
-        <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
+    <org xmlns="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:c="http://midpoint.evolveum.com/xml/ns/public/common/common-3"
+         xmlns:icfs="http://midpoint.evolveum.com/xml/ns/public/connector/icf-1/resource-schema-3"
+         xmlns:org="http://midpoint.evolveum.com/xml/ns/public/common/org-3"
+         xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
+         xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
+         xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
+         oid="c74a7d86-7798-11e2-964e-200000000002">
+        <name>P0002</name>
+        <parentOrgRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
             <!-- P0000 -->
-        </targetRef>
-    </assignment>
-    <displayName>Kaboom</displayName>
-    <identifier>0002</identifier>
-    <requestable>false</requestable>
-    <tenant>false</tenant>
-</org>
+        </parentOrgRef>
+        <assignment>
+            <targetRef oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab" relation="org:default" type="c:ArchetypeType"/>
+        </assignment>
+        <assignment>
+            <targetRef oid="90cc2089-6f00-4fd9-9394-10debdd019eb" relation="org:default" type="c:OrgType">
+                <!-- P0000 -->
+            </targetRef>
+        </assignment>
+        <displayName>Kaboom</displayName>
+        <identifier>0002</identifier>
+        <requestable>false</requestable>
+        <tenant>false</tenant>
+    </org>
 
 </objects>

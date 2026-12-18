@@ -5,18 +5,11 @@
            xmlns:q="http://prism.evolveum.com/xml/ns/public/query-3"
            xmlns:ri="http://midpoint.evolveum.com/xml/ns/public/resource/instance-3"
            xmlns:t="http://prism.evolveum.com/xml/ns/public/types-3"
-           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab">
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           oid="89a34123-1db7-4fc1-a053-6c42b82ef2ab">
     <name>Project</name>
     <description>Archetype for projects.</description>
     <documentation>(ISO27001/A.5.8,ISO27001/A.5.15,ISO27001/A.5.16)</documentation>
-    <!--<assignment id="1">
-        <identifier>holderType</identifier>
-        <description>This archetype can be applied to orgs (OrgType).</description>
-        <activation/>
-        <assignmentRelation id="2">
-            <holderType>OrgType</holderType>
-        </assignmentRelation>
-    </assignment>-->
     <activation/>
     <assignment>
         <targetRef oid="e5f7d55e-727b-4c9e-8b4d-2deaea9e8088" relation="org:default" type="c:PolicyType"/>
